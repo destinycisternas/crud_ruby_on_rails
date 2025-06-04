@@ -1,0 +1,28 @@
+es:
+  activerecord:
+    models:
+      claim: "Reclamo"
+      company: "Empresa"
+      user: "Usuario"
+
+    attributes:
+      claim:
+        company: "Empresa"
+        user: "Usuario"
+        observation: "Observación"
+
+      company:
+        name: "Nombre"
+
+      user:
+        name: "Nombre"
+
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "no puede estar en blanco"
+      required: "es obligatorio"
+      taken: "ya ha sido tomado"
+      too_short: "es demasiado corto"
+      too_long: "es demasiado largo"
+      invalid: "no es válido"

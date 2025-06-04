@@ -1,0 +1,78 @@
+<% if notice %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <%= notice %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+  </div>
+<% end %>
+
+<% content_for :title, "Reclamos" %>
+
+<div class="container mt-5" style="max-width: 1100px;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 fw-bold text-primary">Reclamos</h1>
+    <%= link_to "Nuevo Reclamo", new_claim_path, class: "btn btn-primary" %>
+  </div>
+
+  <% if @claims.empty? %>
+    <div class="alert alert-info text-center fs-5">
+      No se encontraron reclamos. <%= link_to "Crea uno", new_claim_path, class: "alert-link fw-semibold" %>.
+    </div>
+  <% else %>
+    <!-- Buscador -->
+    <div class="mb-3">
+      <input type="search" class="form-control" id="searchInput" placeholder="Buscar reclamos..." aria-label="Buscar reclamos">
+    </div>
+
+    <div class="table-responsive shadow-sm rounded">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-primary">
+          <tr>
+            <th>Empresa</th>
+            <th>Usuario</th>
+            <th>Observación</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="claimsTableBody">
+          <% @claims.each do |claim| %>
+            <tr>
+              <td><%= claim.company.name %></td>
+              <td><%= claim.user.name %></td>
+              <td title="<%= claim.observation %>"><%= truncate(claim.observation, length: 70) %></td>
+              <td class="text-center">
+                <%= link_to "Ver", claim_path(claim), class: "btn btn-sm btn-outline-secondary me-1", title: "Ver detalles" %>
+                <%= link_to "Editar", edit_claim_path(claim), class: "btn btn-sm btn-outline-warning me-1", title: "Editar reclamo" %>
+                <%= link_to "Eliminar", claim_path(claim), method: :delete,
+                            data: { confirm: "¿Estás seguro que deseas eliminar este reclamo?" },
+                            class: "btn btn-sm btn-outline-danger", title: "Eliminar reclamo" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>
+
+<!-- JS para buscador (compatible con Turbo y sin él) -->
+<script>
+  function initClaimSearch() {
+    const searchInput = document.getElementById("searchInput");
+    const tableBody = document.getElementById("claimsTableBody");
+
+    if (!searchInput || !tableBody) return;
+
+    searchInput.addEventListener("input", function() {
+      const filter = searchInput.value.toLowerCase();
+      const rows = tableBody.getElementsByTagName("tr");
+
+      for (let i = 0; i < rows.length; i++) {
+        const rowText = rows[i].innerText.toLowerCase();
+        rows[i].style.display = rowText.includes(filter) ? "" : "none";
+      }
+    });
+  }
+
+  document.addEventListener("turbo:load", initClaimSearch); // Turbo (Rails 7)
+  document.addEventListener("DOMContentLoaded", initClaimSearch); // Normal
+</script>

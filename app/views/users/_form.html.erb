@@ -1,0 +1,51 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow border-0 rounded-4">
+        <div class="card-body p-4">
+          <h3 class="card-title text-center mb-4 fw-bold text-primary">
+            <%= user.persisted? ? "Editar Usuario" : "Nuevo Usuario" %>
+          </h3>
+
+          <%= form_with(model: user, local: true) do |form| %>
+            <% if user.errors.any? %>
+              <div class="alert alert-danger">
+                <h5 class="alert-heading">
+                  <%= pluralize(user.errors.count, "error") %> impidieron guardar el usuario:
+                </h5>
+                <ul class="mb-0">
+                  <% user.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div class="mb-3">
+              <%= form.label :name, "Nombre", class: "form-label fw-semibold" %>
+              <%= form.text_field :name, class: "form-control", placeholder: "Ingresa el nombre del usuario" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :rut, "RUT", class: "form-label fw-semibold" %>
+              <%= form.text_field :rut, class: "form-control", placeholder: "Ingresa el RUT" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :role, "Rol", class: "form-label fw-semibold" %>
+              <%= form.select :role,
+                    User.roles.keys.map { |r| [r.humanize.capitalize, r] },
+                    { prompt: "Selecciona un rol" },
+                    { class: "form-select" } %>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <%= link_to "Volver a Usuarios", users_path, class: "btn btn-outline-secondary" %>
+              <%= form.submit "Guardar", class: "btn btn-primary px-4" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

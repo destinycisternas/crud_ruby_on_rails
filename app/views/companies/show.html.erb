@@ -1,0 +1,42 @@
+<% if notice %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <%= notice %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+  </div>
+<% end %>
+
+<% content_for :title, "Empresa ##{@company.id}" %>
+
+<div class="container my-5" style="max-width: 600px;">
+  <div class="card shadow border-0 rounded-4">
+    <div class="card-header bg-primary text-white fw-bold">
+      Empresa #<%= @company.id %> - <%= @company.name %>
+    </div>
+    <div class="card-body">
+      <table class="table table-borderless mb-0">
+        <tbody>
+          <tr>
+            <th scope="row" style="width: 35%;">Nombre:</th>
+            <td><%= @company.name %></td>
+          </tr>
+          <tr>
+            <th scope="row">RUT:</th>
+            <td><%= @company.rut %></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer d-flex justify-content-between border-0 pt-3">
+      <div>
+        <%= link_to "Editar Empresa", edit_company_path(@company), class: "btn btn-outline-primary btn-sm me-2" %>
+        <%= link_to "Volver a Empresas", companies_path, class: "btn btn-outline-secondary btn-sm" %>
+      </div>
+      <div>
+        <%= button_to "Eliminar Empresa", @company,
+                      method: :delete,
+                      data: { confirm: "¿Estás seguro que deseas eliminar esta empresa?" },
+                      class: "btn btn-outline-danger btn-sm" %>
+      </div>
+    </div>
+  </div>
+</div>
