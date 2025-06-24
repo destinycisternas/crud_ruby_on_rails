@@ -20,7 +20,7 @@
   <% else %>
     <!-- Buscador -->
     <div class="mb-3">
-      <input type="search" class="form-control" id="searchInput" placeholder="Buscar empresas por nombre o RUT..." aria-label="Buscar empresas">
+      <input type="search" class="form-control search_input" id="searchInput" placeholder="Buscar empresas por nombre o RUT..." aria-label="Buscar empresas">
     </div>
 
     <div class="table-responsive shadow-sm rounded">
@@ -52,30 +52,3 @@
     </div>
   <% end %>
 </div>
-
-<!-- JS para buscador (compatible con Turbo y sin él) -->
-<script>
-  function initCompanySearch() {
-    const searchInput = document.getElementById("searchInput");
-    const tableBody = document.getElementById("companiesTableBody");
-
-    if (!searchInput || !tableBody) return;
-
-    searchInput.addEventListener("input", function() {
-      const filter = searchInput.value.toLowerCase();
-      const rows = tableBody.getElementsByTagName("tr");
-
-      for (let i = 0; i < rows.length; i++) {
-        // Buscamos en las columnas Nombre y RUT
-        const nameCell = rows[i].cells[1].innerText.toLowerCase();
-        const rutCell = rows[i].cells[2].innerText.toLowerCase();
-        const showRow = nameCell.includes(filter) || rutCell.includes(filter);
-
-        rows[i].style.display = showRow ? "" : "none";
-      }
-    });
-  }
-
-  document.addEventListener("turbo:load", initCompanySearch); // Turbo (Rails 7)
-  document.addEventListener("DOMContentLoaded", initCompanySearch); // Normal
-</script>
